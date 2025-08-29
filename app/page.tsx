@@ -1,103 +1,124 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+import { motion } from "framer-motion";
+import Link from "next/link";
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+interface Operations {
+  name: string;
+  symbol: string;
+  link: string;
 }
+
+const operations: Operations[] = [
+  { name: "Addition", symbol: "+", link: "/operation/addition" },
+  { name: "Subtraction", symbol: "-", link: "/operation/substraction" },
+  { name: "Multiplication", symbol: "x", link: "/operation/multiplication" },
+  { name: "Division", symbol: "÷", link: "/operation/division" },
+];
+
+const Home: React.FC = () => {
+  return (
+    <section className="home-hero relative flex min-h-screen items-center overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-sky-50 via-amber-50 to-rose-50" />
+
+      <motion.div
+        aria-hidden
+        className="absolute -top-8 -left-8 h-48 w-48 rounded-full bg-sky-200/50 blur-3xl"
+        animate={{ y: [0, 15, 0], x: [0, 10, 0] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        aria-hidden
+        className="absolute -bottom-10 -right-10 h-56 w-56 rounded-full bg-rose-200/50 blur-3xl"
+        animate={{ y: [0, -15, 0], x: [0, -10, 0] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col justify-center px-6 py-6">
+        <div className="grid items-center gap-10 md:grid-cols-2">
+          <div>
+            <motion.span
+              className="inline-block rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-sky-700 shadow"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+            >
+              Learn by playing!
+            </motion.span>
+
+            <motion.h1
+              className="mt-4 text-4xl font-extrabold leading-tight text-slate-800 md:text-5xl"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.15 }}
+            >
+              Arithmetic made easy and fun!
+            </motion.h1>
+
+            <motion.p
+              className="mt-4 max-w-prose text-base leading-relaxed text-slate-600 md:text-lg"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              Addition, subtraction, multiplication, and division explained with
+              interactive examples so anyone can understand step by step without
+              getting bored
+            </motion.p>
+
+            <motion.ul
+              className="mt-6 grid grid-cols-2 gap-3 text-sm text-slate-700 md:text-base"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+            >
+              {operations.map(({ name, symbol, link }, i) => (
+                <button
+                  key={i}
+                  className="flex items-center gap-2 rounded-xl bg-white/80 hover:bg-gray-100  px-3 py-2 shadow-sm ring-1 ring-slate-200"
+                >
+                  <Link href={link}>
+                    <span className="font-2xl font-extrabold text-emerald-400">
+                      {symbol}
+                    </span>
+                    <span className="font-semibold pl-5">{name}</span>
+                  </Link>
+                </button>
+              ))}
+            </motion.ul>
+          </div>
+
+          <motion.div
+            className="relative"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+          >
+            <div className="relative mx-auto aspect-square w-full max-w-sm rounded-3xl bg-white p-6 shadow-xl ring-1 ring-slate-200">
+              <div className="absolute -left-4 -top-4 rotate-[-8deg] rounded-2xl bg-rose-100 px-4 py-2 text-lg font-extrabold text-rose-700 shadow">
+                3 + 2 = 5
+              </div>
+              <div className="absolute -right-4 top-8 rotate-[6deg] rounded-2xl bg-amber-100 px-4 py-2 text-lg font-extrabold text-amber-700 shadow">
+                9 − 4 = 5
+              </div>
+              <div className="absolute bottom-8 -left-4 rotate-[10deg] rounded-2xl bg-sky-100 px-4 py-2 text-lg font-extrabold text-sky-700 shadow">
+                2 × 3 = 6
+              </div>
+
+              <div className="flex h-full flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-sky-50 to-white">
+                <p className="text-center text-3xl font-black text-slate-800">
+                  Arithmetic for Everyone
+                </p>
+                <p className="mt-6 text-center text-slate-600 font-extrabold">
+                  Discover Math fundamentals
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Home;
