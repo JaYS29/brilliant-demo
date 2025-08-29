@@ -56,4 +56,5 @@ export const Block: React.FC<{ kind: BaseKind }> = memo(({ kind }) => {
   );
 });
 
+Block.displayName = "Block";
 export default Block;

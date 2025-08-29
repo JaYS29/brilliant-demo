@@ -37,4 +37,5 @@ export const Bucket: React.FC<BucketProps> = memo(
   }
 );
 
+Bucket.displayName = "Bucket";
 export default Bucket;

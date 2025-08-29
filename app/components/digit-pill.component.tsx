@@ -27,5 +27,5 @@ export const DigitPill: React.FC<DigitPillProps> = memo(
     </motion.div>
   )
 );
-
+DigitPill.displayName = "DigitPill";
 export default DigitPill;

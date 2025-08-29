@@ -1,5 +1,5 @@
 "use client";
-import React, { useMemo, useState, memo } from "react";
+import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import DigitPill from "@/app/components/digit-pill.component";
 import LabeledSlider from "@/app/components/labeled-slider.component";
