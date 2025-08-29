@@ -6,12 +6,10 @@ import Counter from "./counter.component";
 import { BaseTenPile } from "./base-ten-pile.component";
 
 export const BaseTenBox = () => {
-  // Base‑ten box state (for regrouping/borrowing demo)
   const [ones, setOnes] = useState<number>(4);
   const [tens, setTens] = useState<number>(3);
   const [hundreds, setHundreds] = useState<number>(0);
 
-  // Step‑by‑step borrow animation flags
   const [pulseOnes, setPulseOnes] = useState<number>(0);
   const [pulseTens, setPulseTens] = useState<number>(0);
   const decOne = () => {
@@ -37,7 +35,6 @@ export const BaseTenBox = () => {
   const incTen = () => setTens(Math.min(9, tens + 1));
   const incHundred = () => setHundreds(Math.min(9, hundreds + 1));
 
-  // Step-by-step buttons
   const borrowTenToOnes = () => {
     if (tens <= 0) return;
     setTens((t) => t - 1);

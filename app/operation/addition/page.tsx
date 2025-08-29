@@ -1,30 +1,12 @@
 "use client";
 import React, { useMemo, useState, memo } from "react";
-import { motion, AnimatePresence, type Variants } from "framer-motion";
-import Link from "next/link";
+import { motion } from "framer-motion";
 import DigitPill from "@/app/components/digit-pill.component";
 import LabeledSlider from "@/app/components/labeled-slider.component";
 import { splitToDigits } from "@/app/utils/numbers.utils";
 import BackButton from "@/app/components/back-button.component";
 import BaseTenBox from "@/app/components/base-ten-box.component";
-
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 90, damping: 16 },
-  },
-};
-
-const pillVariants: Variants = {
-  hidden: { opacity: 0, y: 6 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 120, damping: 14 },
-  },
-};
+import { cardVariants, pillVariants } from "@/app/utils/motion.utils";
 
 const AdditionWithMackinderBox: React.FC = () => {
   const [a, setA] = useState<number>(23);

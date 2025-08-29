@@ -1,48 +1,18 @@
 "use client";
 import React, { useMemo, useState, memo } from "react";
-import { motion, AnimatePresence, type Variants } from "framer-motion";
-import {
-  borrowNormalize,
-  clampNumber,
-  splitToDigits,
-} from "@/app/utils/numbers.utils";
+import { motion } from "framer-motion";
+import { clampNumber, splitToDigits } from "@/app/utils/numbers.utils";
 import DigitPill from "@/app/components/digit-pill.component";
 import BaseTenBox from "@/app/components/base-ten-box.component";
 import LabeledSlider from "@/app/components/labeled-slider.component";
 import BackButton from "@/app/components/back-button.component";
-
-interface LabeledSliderProps {
-  label: string;
-  value: number;
-  onChange: (v: number) => void;
-  min?: number;
-  max?: number;
-}
-
-// ---------- Motion variants ----------
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 90, damping: 16 },
-  },
-};
-
-const pillVariants: Variants = {
-  hidden: { opacity: 0, y: 6 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 120, damping: 14 },
-  },
-};
+import { cardVariants, pillVariants } from "@/app/utils/motion.utils";
 
 const SubtractionWithMackinderBox: React.FC = () => {
   const [a, setA] = useState<number>(23);
   const [b, setB] = useState<number>(18);
 
-  const result = a - b; // can be negative
+  const result = a - b;
 
   const digitsA = useMemo(() => splitToDigits(a), [a]);
   const digitsB = useMemo(() => splitToDigits(b), [b]);

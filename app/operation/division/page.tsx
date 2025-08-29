@@ -13,7 +13,6 @@ export const Division: React.FC = () => {
   const [dividend, setDividend] = useState<number>(12);
   const [divisor, setDivisor] = useState<number>(3);
 
-  // Step-by-step state
   const [stepMode, setStepMode] = useState<boolean>(false);
   const [stepIndex, setStepIndex] = useState<number>(0);
 

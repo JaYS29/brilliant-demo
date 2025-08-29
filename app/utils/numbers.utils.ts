@@ -8,7 +8,6 @@ export const splitToDigits = (n: number) => {
   return { h, t, o } as const;
 };
 
-// Borrow: if ones/tens become negative, borrow from next place when possible
 export const borrowNormalize = (o: number, t: number, h: number) => {
   let ones = o;
   let tens = t;
@@ -21,7 +20,6 @@ export const borrowNormalize = (o: number, t: number, h: number) => {
     hundreds -= 1;
     tens += 10;
   }
-  // clamp at floor 0 if still negative (no more to borrow)
   if (ones < 0) ones = 0;
   if (tens < 0) tens = 0;
   if (hundreds < 0) hundreds = 0;
@@ -49,5 +47,5 @@ export const computeMultiples = (step: number, times: number) => {
   const t = Math.max(0, Math.floor(times));
   const seq: number[] = [];
   for (let i = 1; i <= t; i++) seq.push(i * s);
-  return seq; // [s, 2s, 3s, ... t*s]
+  return seq;
 };

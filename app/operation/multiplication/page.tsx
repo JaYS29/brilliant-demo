@@ -23,18 +23,15 @@ export const stepPath = (step: number, times: number, hops: number) => {
 };
 
 const Multiplication: React.FC = () => {
-  // Step = number to add each hop; Times = how many hops
   const [step, setStep] = useState<number>(4);
   const [times, setTimes] = useState<number>(5);
 
-  // Step-by-step
   const [stepMode, setStepMode] = useState<boolean>(true);
-  const [hops, setHops] = useState<number>(0); // how many hops completed
+  const [hops, setHops] = useState<number>(0);
 
-  // caps
   const safeStep = clampNumber(step, 0, 20);
   const safeTimes = clampNumber(times, 0, 20);
-  const target = safeStep * safeTimes; // board goes from 0 to target
+  const target = safeStep * safeTimes;
 
   const multiples = useMemo(
     () => computeMultiples(safeStep, safeTimes),
@@ -42,7 +39,6 @@ const Multiplication: React.FC = () => {
   );
   const board = useMemo(() => buildNumberBoard(target), [target]);
 
-  // step mode helpers
   const canForward = hops < safeTimes;
   const canBack = hops > 0;
   const doForward = () => setHops((n) => Math.min(safeTimes, n + 1));
